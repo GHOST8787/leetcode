@@ -36,10 +36,10 @@ class ListNode(object):
 
 class Solution(object):
     def hasCycle(self, head):
-        visited = []              # 籃子：放走過的站
+        visited = set()              # 籃子：放走過的站
         while head is not None:
             if head in visited:   # 空格 2：217 這裡寫 num，這題手上拿的是什麼？
                 return True       # 空格 3：對照 217
-            visited.append(head)
+            visited.add(head)
             head = head.next
         return False               # 空格 6：對照 217
